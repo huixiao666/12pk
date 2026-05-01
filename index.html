@@ -18,13 +18,11 @@
       align-items: center;
       justify-content: center;
       font-family: 'Inter', 'Segoe UI', 'Roboto', system-ui, -apple-system, sans-serif;
-      /* 背景图由JavaScript动态设置，这里提供后备颜色 */
       background: #1a1e2b center/cover no-repeat;
       transition: background-image 0.4s ease;
       position: relative;
     }
 
-    /* 半透明遮罩层，提升按钮可读性 */
     body::before {
       content: '';
       position: fixed;
@@ -38,7 +36,6 @@
       z-index: 0;
     }
 
-    /* 主卡片容器 */
     .card {
       position: relative;
       z-index: 2;
@@ -61,7 +58,6 @@
       transform: translateY(-3px);
     }
 
-    /* 标题装饰 */
     .title {
       color: rgba(255, 255, 255, 0.92);
       font-weight: 500;
@@ -76,7 +72,6 @@
       backdrop-filter: blur(5px);
     }
 
-    /* 按钮组：垂直排列，适合移动与桌面 */
     .button-group {
       display: flex;
       flex-direction: column;
@@ -85,7 +80,6 @@
       max-width: 320px;
     }
 
-    /* 超链接按钮基础样式 */
     .node-link {
       display: flex;
       align-items: center;
@@ -108,7 +102,6 @@
       overflow: hidden;
     }
 
-    /* 按钮左侧装饰小点 */
     .node-link::before {
       content: '';
       display: inline-block;
@@ -122,11 +115,9 @@
       flex-shrink: 0;
     }
 
-    /* 标准节点配色 */
     .link-standard {
       background: rgba(64, 224, 175, 0.18);
       border-color: rgba(64, 224, 175, 0.45);
-      backdrop-filter: blur(16px);
     }
 
     .link-standard:hover {
@@ -141,11 +132,9 @@
       box-shadow: 0 0 16px #2ecc8b;
     }
 
-    /* 转换节点配色 */
     .link-convert {
       background: rgba(255, 180, 90, 0.2);
       border-color: rgba(255, 180, 90, 0.5);
-      backdrop-filter: blur(16px);
     }
 
     .link-convert:hover {
@@ -160,13 +149,11 @@
       box-shadow: 0 0 18px #ff9900;
     }
 
-    /* 按下时的动效 */
     .node-link:active {
       transform: scale(0.97);
       transition: 0.1s;
     }
 
-    /* 底部小提示 */
     .footer-note {
       color: rgba(255, 255, 255, 0.6);
       font-size: 0.8rem;
@@ -179,7 +166,6 @@
       border-radius: 20px;
     }
 
-    /* 响应式调整 */
     @media (max-width: 500px) {
       .card {
         padding: 2.5rem 2rem;
@@ -194,16 +180,59 @@
   </style>
 </head>
 <body>
+  <!-- 密码验证：错误时立即重写整个页面，并阻止后续加载 -->
+  <script>
+    (function() {
+      var ACCESS_PASSWORD = '123456';        // 修改为你自己的密码
+      var userInput = prompt('请输入访问密码：');
+
+      if (userInput !== ACCESS_PASSWORD) {
+        // 1. 用 document.write 输出一个干净的“拒绝访问”页面
+        document.write('<!DOCTYPE html>');
+        document.write('<html lang="zh-CN">');
+        document.write('<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">');
+        document.write('<title>访问被拒绝</title>');
+        document.write('<style>');
+        document.write('*{margin:0;padding:0;box-sizing:border-box}');
+        document.write('body{background:#0a0c11;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,"Segoe UI","Roboto",sans-serif}');
+        document.write('.deny-box{background:rgba(255,255,255,0.05);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:3rem;padding:3rem 4rem;text-align:center;border:1px solid rgba(255,255,255,0.12);box-shadow:0 25px 50px rgba(0,0,0,0.6)}');
+        document.write('.deny-box h1{color:white;font-weight:500;font-size:1.8rem;letter-spacing:0.08em;margin-bottom:0.5rem}');
+        document.write('.deny-box p{color:rgba(255,255,255,0.5);font-size:0.9rem}');
+        document.write('</style>');
+        document.write('</head>');
+        document.write('<body>');
+        document.write('<div class="deny-box">');
+        document.write('<h1>🔒 密码错误</h1>');
+        document.write('<p>您没有权限访问此页面。</p>');
+        document.write('</div>');
+        document.write('</body></html>');
+
+        // 2. 关闭文档流，结束写入
+        document.close();
+
+        // 3. 立即停止浏览器继续加载后续内容（包括HTML标签和脚本）
+        if (typeof window.stop === 'function') {
+          window.stop();
+        }
+
+        // 4. 抛出异常，彻底终止当前script执行
+        throw new Error('访问被拒绝');
+      }
+      // 密码正确则继续正常渲染后续HTML
+    })();
+  </script>
+
+  <!-- 以下内容只有在密码正确时才会被解析和显示 -->
   <div class="card">
     <div class="title">免费皮卡节点</div>
     
     <div class="button-group">
-      <!-- 标准节点按钮：这里使用 # 作为占位链接，您可以替换为实际订阅/节点地址 -->
+      <!-- 标准节点 -->
       <a href="https://ddd.372164885.xyz/stream/180?hash=0f66a5" target="_blank" rel="noopener noreferrer" class="node-link link-standard">
         ✦ 标准节点
       </a>
       
-      <!-- 转换节点按钮：同样替换为实际地址 -->
+      <!-- 转换节点 -->
       <a href="https://sub.372164885.xyz/" target="_blank" rel="noopener noreferrer" class="node-link link-convert">
         ⟳ 转换节点
       </a>
@@ -214,52 +243,38 @@
     </div>
   </div>
 
+  <!-- 随机背景图（仅在验证通过后执行） -->
   <script>
     (function() {
-      // ---------- 高质量随机背景图库 ----------
-      // 使用 Unsplash 的优质图片，集合风景、抽象、暗色调等，确保按钮清晰可见。
       const imagePool = [
-        // 暗色山景 / 自然
         "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1400&q=80",
         "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1400&q=80",
         "https://images.unsplash.com/photo-1504198453319-5ce911bafcde?w=1400&q=80",
-        // 深邃夜空 / 星空
         "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1400&q=80",
         "https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?w=1400&q=80",
-        // 抽象光影 / 质感
         "https://images.unsplash.com/photo-1557683316-973673baf926?w=1400&q=80",
         "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1400&q=80",
-        // 城市夜景
         "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1400&q=80",
         "https://images.unsplash.com/photo-1514565131-fce0801e5785?w=1400&q=80",
-        // 极光 / 冷色调
         "https://images.unsplash.com/photo-1483347756197-71ef80e95f73?w=1400&q=80",
         "https://images.unsplash.com/photo-1502481851512-e9e2529bfbf9?w=1400&q=80",
-        // 更多自然纹理
         "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1400&q=80",
         "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1400&q=80",
         "https://images.unsplash.com/photo-1497436072909-60f360e1d4b1?w=1400&q=80",
         "https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1400&q=80"
       ];
 
-      /**
-       * 随机选取背景图片并应用
-       * 同时增加一个缓存破坏参数，避免浏览器缓存导致同一张图反复出现的感觉
-       */
       function applyRandomBackground() {
         const randomIndex = Math.floor(Math.random() * imagePool.length);
         const baseUrl = imagePool[randomIndex];
-        // 附加随机参数，防止浏览器缓存，让每次刷新都能感受不同（即使同一张图，Unsplash也可能返回不同裁剪）
         const uniqueParam = '&rand=' + Date.now() + Math.random().toString(36).substring(2, 8);
         const finalUrl = baseUrl + uniqueParam;
         
-        // 预加载图片以确认加载成功，失败时回退到纯色背景（很少发生）
         const img = new Image();
         img.onload = function() {
           document.body.style.backgroundImage = `url('${finalUrl}')`;
         };
         img.onerror = function() {
-          // 如果图片加载失败（网络问题等），使用第二个随机图或纯色渐变
           const fallbackIndex = (randomIndex + 1) % imagePool.length;
           document.body.style.backgroundImage = `url('${imagePool[fallbackIndex]}?fallback=1')`;
           console.warn('背景图片加载失败，已使用备用图片');
@@ -267,14 +282,7 @@
         img.src = finalUrl;
       }
 
-      // 页面加载时立即应用随机背景
       applyRandomBackground();
-
-      // 可选：如果希望用户停留在页面一段时间后背景再次变化（谨慎使用，以免干扰），这里仅作初始随机。
-      // 如需每隔一段时间自动切换背景，可取消下面注释（例如每30秒切换）：
-      // setInterval(applyRandomBackground, 30000);
-      
-      // 另外，为了更好的性能，可以监听页面可见性变化，但保持简单。
     })();
   </script>
 </body>
